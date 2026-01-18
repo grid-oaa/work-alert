@@ -1,0 +1,199 @@
+<view class="page-full my-posts-page">
+  <view class="my-posts-header">
+    <view class="search-box search-box--full">
+      <t-icon class="search-icon" name="search" size="18" />
+      <input
+        class="search-input"
+        placeholder="搜索公司/关键词"
+        placeholder-class="search-placeholder"
+        value="{{keyword}}"
+        bindinput="handleKeywordInput"
+        bindconfirm="handleSearchConfirm"
+        confirm-type="search"
+      />
+    </view>
+    <view class="tabs-scroll">
+      <view class="tabs-container">
+        <view
+          class="tab-item {{activeTab === item.key ? 'tab-item--active' : ''}}"
+          wx:for="{{tabs}}"
+          wx:key="key"
+          data-key="{{item.key}}"
+          bindtap="handleTabTap"
+        >
+          <text class="tab-text">{{item.label}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <scroll-view
+    class="posts-scroll"
+    scroll-y
+    show-scrollbar="false"
+    bindscrolltolower="handleLoadMore"
+    lower-threshold="80"
+    refresher-enabled="true"
+    refresher-triggered="{{refreshing}}"
+    bindrefresherrefresh="handleRefresh"
+  >
+    <view class="posts-list" wx:if="{{visiblePosts.length > 0}}">
+      <view class="post-card" wx:for="{{visiblePosts}}" wx:key="id" data-id="{{item.id}}" data-status="{{item.statusKey}}" bindtap="handleGoDetail">
+        <view class="card-header">
+          <view class="company-tag">
+            <text class="company-text">{{item.company}}</text>
+          </view>
+          <text class="post-date">{{item.date}}</text>
+        </view>
+
+      <view class="card-content {{item.image ? 'has-image' : ''}}">
+        <view class="image-wrapper" wx:if="{{item.image}}">
+          <image class="post-image" src="{{item.image}}" mode="aspectFill" />
+        </view>
+        <view class="text-content">
+          <text class="post-title">{{item.title}}</text>
+          <text class="post-desc">{{item.content}}</text>
+        </view>
+      </view>
+
+        <view class="card-footer">
+          <view class="stats-group">
+            <view class="stat-item">
+              <t-icon class="stat-icon" name="heart" size="14" />
+              <text class="stat-text">点赞 {{item.likes}}</text>
+            </view>
+            <view class="stat-item">
+              <t-icon class="stat-icon" name="chat-bubble" size="14" />
+              <text class="stat-text">评论 {{item.comments}}</text>
+            </view>
+          </view>
+          <view class="actions-group">
+            <view class="action-btn action-btn--edit" data-id="{{item.id}}" catchtap="handleEdit">
+              <image class="action-icon" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%231476ff'%3E%3Cpath d='M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z'/%3E%3C/svg%3E" />
+              <text>编辑</text>
+            </view>
+            <view class="action-btn action-btn--delete" data-id="{{item.id}}" catchtap="handleDelete">
+              <image class="action-icon" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ff4d4f'%3E%3Cpath d='M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z'/%3E%3C/svg%3E" />
+              <text>删除</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="empty-state" wx:else>
+      <view class="empty-icon">
+        <t-icon class="empty-icon-text" name="file" size="40" />
+      </view>
+      <text class="empty-title">暂无内容</text>
+    </view>
+  </scroll-view>
+
+  <view class="edit-mask" wx:if="{{showEditModal}}" catchtap="closeEditModal">
+    <view class="edit-panel publish-page" catchtap="noop">
+      <scroll-view
+        class="publish-body"
+        scroll-y
+        show-scrollbar="false"
+        scrollbar-hidden="true"
+        enhanced="true"
+        enable-back-to-top="true"
+      >
+        <view class="field-card">
+          <view class="field-icon">
+            <t-icon class="field-icon-text" name="building-1" size="18" />
+          </view>
+          <input
+            class="field-input"
+            placeholder="请输入公司名称"
+            placeholder-class="field-placeholder"
+            value="{{editForm.companyName}}"
+            bindinput="handleEditCompanyInput"
+            maxlength="20"
+          />
+        </view>
+
+        <view class="field-card field-card--title">
+          <input
+            class="field-input"
+            placeholder="请输入标题"
+            placeholder-class="field-placeholder"
+            value="{{editForm.title}}"
+            bindinput="handleEditTitleInput"
+            maxlength="20"
+          />
+          <text class="field-counter">{{editForm.title.length}}/20</text>
+        </view>
+
+        <view class="field-card field-card--textarea">
+          <textarea
+            class="field-textarea"
+            placeholder="说清楚发生了什么..."
+            placeholder-class="field-placeholder"
+            maxlength="500"
+            value="{{editForm.content}}"
+            bindinput="handleEditContentInput"
+          />
+          <view class="field-footer">
+            <text class="field-counter">{{editForm.content.length}}/500</text>
+          </view>
+        </view>
+
+        <view class="section">
+          <text class="section-title">相关标签</text>
+          <view class="tag-row">
+            <view
+              class="tag {{item.active ? 'tag--active' : ''}}"
+              wx:for="{{editTags}}"
+              wx:key="id"
+              data-id="{{item.id}}"
+              bindtap="handleEditTagTap"
+            >
+              {{item.name}}
+            </view>
+          </view>
+        </view>
+
+        <view class="section">
+          <text class="section-title">证据截图</text>
+          <view class="evidence-grid">
+            <view class="evidence-item evidence-item--add" bindtap="handleAddEditEvidence" wx:if="{{editEvidenceList.length < 5}}">
+              <view class="add-icon">
+                <t-icon class="add-icon-text" name="image-add" size="20" />
+              </view>
+              <text class="add-text">添加</text>
+            </view>
+            <view class="evidence-item" wx:for="{{editEvidenceList}}" wx:key="localId">
+              <image class="evidence-img" src="{{item.url}}" mode="aspectFill" />
+              <view class="evidence-remove" catchtap="handleRemoveEditEvidence" data-id="{{item.localId}}">
+                <t-icon class="evidence-remove-icon" name="close" size="12" />
+              </view>
+            </view>
+          </view>
+        </view>
+
+        <view class="anonymous-card">
+          <view class="anonymous-left">
+            <view class="anonymous-icon">
+              <t-icon class="anonymous-icon-text" name="user" size="18" />
+            </view>
+            <view class="anonymous-text">
+              <text class="anonymous-title">匿名发布</text>
+              <text class="anonymous-desc">开启后将隐藏昵称与头像</text>
+            </view>
+          </view>
+          <switch checked="{{editForm.anonymous}}" color="#1677ff" bindchange="handleEditAnonymousChange" />
+        </view>
+
+        <view class="body-spacer"></view>
+      </scroll-view>
+
+      <view class="publish-bar">
+        <view class="publish-btn" bindtap="handleSubmitEdit">
+          <text>修改</text>
+          <t-icon class="publish-icon" name="edit" size="18" />
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

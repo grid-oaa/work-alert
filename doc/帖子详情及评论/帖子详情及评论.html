@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html class="light" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>发布避雷帖</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1476ff",
+                        "background-light": "#ebf2ff",
+                        "background-dark": "#1b2432",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>.no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display antialiased text-slate-900 dark:text-slate-100 min-h-screen flex flex-col relative overflow-hidden">
+<header class="sticky top-0 z-50 bg-background-light/90 dark:bg-background-dark/90 backdrop-blur-md border-b border-primary/10 dark:border-white/5">
+<div class="flex items-center justify-between px-4 py-3 h-16">
+<button class="size-10 flex items-center justify-center rounded-full active:bg-primary/10 transition-colors text-slate-800 dark:text-white">
+<span class="material-symbols-outlined text-[24px]">arrow_back</span>
+</button>
+<h1 class="text-lg font-bold text-slate-900 dark:text-white tracking-tight">发布避雷</h1>
+<div class="size-10"></div> 
+</div>
+</header>
+<main class="flex-1 overflow-y-auto px-4 pb-32 pt-2">
+<form class="flex flex-col gap-5 max-w-lg mx-auto">
+<div class="group relative">
+<label class="sr-only" for="company">公司名称</label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-primary">
+<span class="material-symbols-outlined text-[20px]">domain</span>
+</div>
+<input autocomplete="off" class="block w-full rounded-2xl border-0 py-4 pl-11 pr-4 text-slate-900 dark:text-white shadow-sm ring-1 ring-inset ring-slate-200 dark:ring-slate-700 placeholder:text-slate-400 focus:ring-2 focus:ring-inset focus:ring-primary sm:text-base bg-white dark:bg-slate-800 transition-all shadow-[0_4px_20px_-4px_rgba(20,118,255,0.05)]" id="company" placeholder="请输入公司名称" type="text"/>
+</div>
+</div>
+<div class="relative bg-white dark:bg-slate-800 rounded-2xl p-1 shadow-[0_4px_20px_-4px_rgba(20,118,255,0.05)] ring-1 ring-inset ring-slate-200 dark:ring-slate-700 focus-within:ring-2 focus-within:ring-primary transition-all">
+<input class="block w-full border-0 bg-transparent py-3 px-4 text-slate-900 dark:text-white placeholder:text-slate-400 focus:ring-0 sm:text-base font-medium" placeholder="请输入标题" type="text"/>
+<div class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-medium text-slate-400 bg-slate-100 dark:bg-slate-700 px-2 py-0.5 rounded-md">
+                    0/30
+                </div>
+</div>
+<div class="relative bg-white dark:bg-slate-800 rounded-2xl shadow-[0_4px_20px_-4px_rgba(20,118,255,0.05)] ring-1 ring-inset ring-slate-200 dark:ring-slate-700 focus-within:ring-2 focus-within:ring-primary transition-all overflow-hidden group">
+<textarea class="block w-full resize-none border-0 bg-transparent py-4 px-4 text-slate-900 dark:text-white placeholder:text-slate-400 focus:ring-0 sm:text-base leading-relaxed" placeholder="说清楚发生了什么..." rows="6"></textarea>
+<div class="flex justify-between items-center px-4 pb-3 pt-1">
+<span class="text-xs text-primary/70 font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">info</span>
+                        保持客观
+                    </span>
+<span class="text-xs font-medium text-slate-400">0/1000</span>
+</div>
+</div>
+<div>
+<label class="block text-sm font-bold text-slate-900 dark:text-white mb-3 ml-1">证据截图</label>
+<div class="grid grid-cols-3 gap-3">
+<button class="aspect-square flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-primary/30 bg-primary/5 hover:bg-primary/10 transition-colors group" type="button">
+<div class="size-10 rounded-full bg-white dark:bg-slate-700 flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary text-[24px]">add_photo_alternate</span>
+</div>
+<span class="text-xs font-medium text-primary mt-2">添加</span>
+</button>
+<div class="relative aspect-square group">
+<div class="w-full h-full rounded-xl bg-cover bg-center border border-slate-200 dark:border-slate-700 shadow-sm overflow-hidden" data-alt="Blurred document showing contract details" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBI9pLWoBvZ3vazrzx_C6OziedLdXWhxXLIxrWgalMRy69mnsa-01T8W-7mFOrd2ayykhvsTdvlRF7Au7rcJGMABpEgBbXaEBhSejM27lWXu4Bp7EnOErkLZTS6KH4XWA6ZHZR6FB-FlLTkAxJV3XcXxrHEmdLJvaNvzTWDxwFrCESZhfNd-jpjHNKFrfNjANeCBIIEUoq8Cj-xxmHDr9XRr_PTVm5Xth6gzheBWShPq8A--N4r69cfXqvZ_Q7mIvA3hfB5G_qbu40');">
+</div>
+<button class="absolute -top-1.5 -right-1.5 size-6 bg-red-500 text-white rounded-full flex items-center justify-center shadow-md opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-[14px]">close</span>
+</button>
+</div>
+<div class="relative aspect-square group">
+<div class="w-full h-full rounded-xl bg-cover bg-center border border-slate-200 dark:border-slate-700 shadow-sm overflow-hidden" data-alt="Blurred chat logs on a phone screen" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBvmsWLrDDmdna7RqPZVCYVV0LRMdIXvpar-tVxb7chVoZA_LI8lgSvfVwVCg8Txw3VCUIZWX7Z1RBlk0FWFsMwfgsMZA8w11y59ETA0siWn8GYKv1cYVF0FZA_3lfc4A32gwvNhyuWZakpig8RQdDzEbfxXwQNdagzFM7aRgtr2XGNj2Wz3hdZUraiWmCwmznDJusiQu6huMR8ClHGOYsUu8RXhI1QlEyt-ZUQr7E9ml_il8xTYjeobGtMAcldcpPEC2jw-U-lFmI');">
+</div>
+<button class="absolute -top-1.5 -right-1.5 size-6 bg-red-500 text-white rounded-full flex items-center justify-center shadow-md opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-[14px]">close</span>
+</button>
+</div>
+</div>
+</div>
+<div>
+<label class="block text-sm font-bold text-slate-900 dark:text-white mb-3 ml-1">相关标签</label>
+<div class="flex flex-wrap gap-2">
+<button class="inline-flex items-center px-3.5 py-1.5 rounded-full text-sm font-medium bg-primary text-white shadow-sm shadow-primary/30 transition-all hover:scale-105" type="button">
+                        拖欠工资
+                    </button>
+<button class="inline-flex items-center px-3.5 py-1.5 rounded-full text-sm font-medium bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-primary/50 hover:text-primary transition-all" type="button">
+                        无偿加班
+                    </button>
+<button class="inline-flex items-center px-3.5 py-1.5 rounded-full text-sm font-medium bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-primary/50 hover:text-primary transition-all" type="button">
+                        职场环境差
+                    </button>
+<button class="inline-flex items-center px-3.5 py-1.5 rounded-full text-sm font-medium bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-primary/50 hover:text-primary transition-all" type="button">
+                        合同陷阱
+                    </button>
+<button class="inline-flex items-center size-8 justify-center rounded-full bg-white dark:bg-slate-800 border border-dashed border-slate-300 dark:border-slate-600 text-slate-400 hover:border-primary hover:text-primary transition-all" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+</div>
+<div class="flex items-center justify-between bg-white dark:bg-slate-800 p-4 rounded-2xl shadow-[0_4px_20px_-4px_rgba(20,118,255,0.05)] ring-1 ring-inset ring-slate-200 dark:ring-slate-700 mt-2">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">visibility_off</span>
+</div>
+<div class="flex flex-col">
+<span class="text-sm font-bold text-slate-900 dark:text-white">匿名发布</span>
+<span class="text-xs text-slate-500">开启后将隐藏昵称与头像</span>
+</div>
+</div>
+<button aria-checked="true" class="relative inline-flex h-7 w-12 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out bg-primary focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2" role="switch" type="button">
+<span class="sr-only">Use setting</span>
+<span aria-hidden="true" class="pointer-events-none inline-block h-6 w-6 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out translate-x-5"></span>
+</button>
+</div>
+</form>
+</main>
+<div class="fixed bottom-0 left-0 w-full bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border-t border-slate-200 dark:border-slate-800 p-4 pb-8 z-40">
+<div class="max-w-lg mx-auto flex items-center gap-4">
+<button aria-label="保存草稿" class="flex-none p-4 rounded-xl text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+<span class="material-symbols-outlined">archive</span>
+</button>
+<button class="flex-1 bg-primary hover:bg-blue-600 active:bg-blue-700 text-white font-bold text-lg rounded-xl py-4 shadow-lg shadow-primary/30 transition-all transform active:scale-[0.98] flex items-center justify-center gap-2">
+<span>发布</span>
+<span class="material-symbols-outlined text-[20px]">send</span>
+</button>
+</div>
+</div>
+
+</body></html>

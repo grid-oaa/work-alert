@@ -1,0 +1,98 @@
+<view class="page-full publish-page">
+  <scroll-view class="publish-body" scroll-y>
+    <view class="field-card">
+      <view class="field-icon">
+        <t-icon class="field-icon-text" name="building-1" size="18" />
+      </view>
+      <input
+        class="field-input"
+        placeholder="请输入公司名称"
+        placeholder-class="field-placeholder"
+        value="{{companyName}}"
+        bindinput="handleCompanyInput"
+        maxlength="20"
+      />
+    </view>
+
+    <view class="field-card field-card--title">
+      <input
+        class="field-input"
+        placeholder="请输入标题"
+        placeholder-class="field-placeholder"
+        value="{{title}}"
+        bindinput="handleTitleInput"
+        maxlength="20"
+      />
+      <text class="field-counter">{{title.length}}/20</text>
+    </view>
+
+    <view class="field-card field-card--textarea">
+      <textarea
+        class="field-textarea"
+        placeholder="说清楚发生了什么..."
+        placeholder-class="field-placeholder"
+        maxlength="500"
+        value="{{content}}"
+        bindinput="handleContentInput"
+      />
+      <view class="field-footer">
+        <text class="field-counter">{{content.length}}/500</text>
+      </view>
+    </view>
+
+    <view class="section">
+      <text class="section-title">证据截图</text>
+      <view class="evidence-grid">
+        <view class="evidence-item evidence-item--add" bindtap="handleAddEvidence" wx:if="{{evidenceList.length < 5}}">
+          <view class="add-icon">
+            <t-icon class="add-icon-text" name="image-add" size="20" />
+          </view>
+          <text class="add-text">添加</text>
+        </view>
+        <view class="evidence-item" wx:for="{{evidenceList}}" wx:key="evidenceId">
+          <image class="evidence-img" src="{{item.url}}" mode="aspectFill" />
+          <view class="evidence-remove" catchtap="handleRemoveEvidence" data-id="{{item.evidenceId}}">
+            <t-icon class="evidence-remove-icon" name="close" size="12" />
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="section">
+      <text class="section-title">相关标签</text>
+      <view class="tag-row">
+        <view
+          class="tag {{item.active ? 'tag--active' : ''}}"
+          wx:for="{{tags}}"
+          wx:key="id"
+          data-id="{{item.id}}"
+          bindtap="handleTagTap"
+        >
+          {{item.name}}
+        </view>
+      </view>
+    </view>
+
+    <view class="anonymous-card">
+      <view class="anonymous-left">
+        <view class="anonymous-icon">
+          <t-icon class="anonymous-icon-text" name="user" size="18" />
+        </view>
+        <view class="anonymous-text">
+          <text class="anonymous-title">匿名发布</text>
+          <text class="anonymous-desc">开启后将隐藏昵称与头像</text>
+        </view>
+      </view>
+      <switch checked="{{anonymous}}" color="#1677ff" bindchange="handleAnonymousChange" />
+    </view>
+
+    <view class="body-spacer"></view>
+  </scroll-view>
+
+  <view class="publish-bar">
+    <view class="publish-btn" bindtap="handleSubmit">
+      <text>发布</text>
+      <t-icon class="publish-icon" name="send" size="18" />
+    </view>
+  </view>
+</view>

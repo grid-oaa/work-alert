@@ -1,0 +1,47 @@
+<view class="page-full login-page">
+  <view class="login-bg">
+    <view class="bg-circle bg-circle--right"></view>
+    <view class="bg-circle bg-circle--left"></view>
+    <view class="bg-pattern"></view>
+  </view>
+
+  <view class="login-content">
+    <view class="brand">
+      <view class="brand-icon">
+        <image class="brand-icon-img" src="/pages/assets/logo.png" mode="aspectFill" />
+      </view>
+      <text class="brand-title">津企避雷</text>
+      <text class="brand-subtitle">分享经历，少走弯路</text>
+    </view>
+
+    <view class="login-card">
+      <button class="primary-btn" bindtap="handleLogin">
+        <t-icon class="btn-icon" name="logo-wechat-stroke" size="20" color="#ffffff" />
+        <text>微信一键登录</text>
+      </button>
+
+    </view>
+
+    <view class="brand-foot">
+      <text class="foot-text">Tianjin Enterprise Safety</text>
+      <view class="foot-line"></view>
+    </view>
+  </view>
+
+  <view class="profile-mask" wx:if="{{showProfileModal}}" catchtap="closeProfileModal">
+    <view class="profile-dialog" catchtap="noop">
+      <text class="profile-title">授权获取头像昵称</text>
+      <view class="profile-avatar">
+        <t-icon wx:if="{{!avatarUrl}}" class="profile-avatar-icon" name="user" size="44" color="#7f8aa3" />
+        <view wx:if="{{avatarUrl}}" class="profile-avatar-img" style="background-image: url({{avatarUrl}});"></view>
+        <button class="profile-avatar-btn" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar"></button>
+      </view>
+      <text class="profile-avatar-tip">点击选择微信头像</text>
+      <input class="profile-nickname" type="nickname" placeholder="填写微信昵称" value="{{nickname}}" bindinput="onNicknameInput" />
+      <view class="profile-actions">
+        <button class="profile-cancel" bindtap="closeProfileModal">取消</button>
+        <button class="profile-confirm" bindtap="confirmProfile">确认</button>
+      </view>
+    </view>
+  </view>
+</view>

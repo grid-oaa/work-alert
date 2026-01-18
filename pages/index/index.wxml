@@ -1,0 +1,82 @@
+<view class="page-full home-page">
+  <view class="home-header">
+    <view class="title-row">
+      <view class="search-box search-box--full">
+        <t-icon class="search-icon" name="search" size="18" />
+        <input
+          class="search-input"
+          placeholder="搜索公司/关键词"
+          placeholder-class="search-placeholder"
+          value="{{keyword}}"
+          bindinput="handleKeywordInput"
+          bindconfirm="handleSearchConfirm"
+          confirm-type="search"
+        />
+      </view>
+    </view>
+  </view>
+
+  <scroll-view
+    class="home-body"
+    scroll-y
+    bindscrolltolower="handleLoadMore"
+    lower-threshold="80"
+    refresher-enabled="true"
+    refresher-triggered="{{refreshing}}"
+    bindrefresherrefresh="handleRefresh"
+  >
+    <view wx:if="{{posts.length}}">
+      <view class="post-card" wx:for="{{posts}}" wx:key="id" bindtap="handleGoDetail" data-id="{{item.id}}">
+        <view class="post-head">
+          <text class="post-tag">{{item.tag}}</text>
+          <text class="post-time">{{item.time}}</text>
+        </view>
+        <text class="post-title">{{item.title}}</text>
+        <text class="post-desc">{{item.desc}}</text>
+        <view class="post-images" wx:if="{{item.images && item.images.length}}">
+          <view
+            class="post-image"
+            wx:for="{{item.images}}"
+            wx:for-item="img"
+            wx:key="index"
+          >
+            <image wx:if="{{img.url}}" class="post-image-img" src="{{img.url}}" mode="aspectFill" />
+          </view>
+        </view>
+        <view class="post-actions">
+          <view class="action">
+            <t-icon class="action-icon" name="heart" size="16" />
+            <text class="action-text">点赞 {{item.likes}}</text>
+          </view>
+          <view class="action">
+            <t-icon class="action-icon" name="chat-bubble" size="16" />
+            <text class="action-text">评论 {{item.comments}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view class="empty-state" wx:if="{{!loading && !posts.length}}">
+      <view class="empty-icon">
+        <t-icon class="empty-icon-text" name="file" size="40" />
+      </view>
+      <text class="empty-title">暂无内容</text>
+    </view>
+    <view class="list-spacer"></view>
+  </scroll-view>
+
+  <view class="tabbar">
+    <view class="tab-item tab-item--active">
+      <t-icon class="tab-icon" name="home" size="20" />
+      <text class="tab-text tab-text--active">首页</text>
+    </view>
+    <view class="tab-center" bindtap="handleGoPublish">
+      <view class="tab-plus">
+        <t-icon class="tab-plus-icon" name="add" size="24" />
+      </view>
+    </view>
+    <view class="tab-item" bindtap="handleGoProfile">
+      <t-icon class="tab-icon" name="user" size="20" />
+      <text class="tab-text">我的</text>
+    </view>
+  </view>
+</view>

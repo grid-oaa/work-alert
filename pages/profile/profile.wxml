@@ -1,0 +1,68 @@
+<view class="page-full profile-page">
+  <view class="profile-header">
+    <view class="header-circle header-circle--right"></view>
+    <view class="header-circle header-circle--left"></view>
+    <view class="avatar-wrap">
+      <image wx:if="{{userInfo.avatarUrl}}" class="avatar" src="{{userInfo.avatarUrl}}" mode="aspectFill" />
+      <view wx:else class="avatar avatar--placeholder"></view>
+      <view class="avatar-edit" bindtap="handleChangeAvatar">
+        <t-icon class="edit-icon" name="edit" size="16" />
+      </view>
+    </view>
+    <text class="user-name" bindtap="handleEditNickname">{{userInfo.nickname}}</text>
+    <text class="user-sub">登录后可发布、点赞、评论</text>
+  </view>
+
+  <view class="profile-body">
+    <view class="stats-card">
+      <view class="stat-item" wx:for="{{stats}}" wx:key="id">
+        <text class="stat-value">{{item.value}}</text>
+        <text class="stat-label">{{item.label}}</text>
+      </view>
+    </view>
+
+    <view class="menu-card">
+      <view class="menu-item" wx:for="{{menus}}" wx:key="id" data-id="{{item.id}}" bindtap="handleMenuTap">
+        <view class="menu-icon">
+          <t-icon class="menu-icon-text" name="{{item.icon}}" size="18" />
+        </view>
+        <text class="menu-name">{{item.name}}</text>
+        <text class="menu-arrow">›</text>
+      </view>
+    </view>
+
+    <view class="logout-btn" bindtap="handleLogout">
+      <t-icon class="logout-icon" name="logout" size="18" />
+      <text>退出登录</text>
+    </view>
+    <text class="version">版本 1.2.0 • Build 405</text>
+  </view>
+
+  <view class="tabbar">
+    <view class="tab-item" bindtap="handleGoHome">
+      <t-icon class="tab-icon" name="home" size="20" />
+      <text class="tab-text">首页</text>
+    </view>
+    <view class="tab-center" bindtap="handleGoPublish">
+      <view class="tab-plus">
+        <t-icon class="tab-plus-icon" name="add" size="24" />
+      </view>
+      <text class="tab-center-text">发布</text>
+    </view>
+    <view class="tab-item tab-item--active">
+      <t-icon class="tab-icon" name="user" size="20" />
+      <text class="tab-text tab-text--active">我的</text>
+    </view>
+  </view>
+
+  <view class="nickname-mask" wx:if="{{showNicknameEditor}}" catchtap="closeNicknameEditor">
+    <view class="nickname-dialog" catchtap="noop">
+      <text class="nickname-title">修改昵称</text>
+      <input class="nickname-input" value="{{nicknameDraft}}" maxlength="20" bindinput="handleNicknameInput" />
+      <view class="nickname-actions">
+        <button class="nickname-cancel" bindtap="closeNicknameEditor">取消</button>
+        <button class="nickname-confirm" bindtap="handleSaveNickname">保存</button>
+      </view>
+    </view>
+  </view>
+</view>

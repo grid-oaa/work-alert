@@ -1,0 +1,107 @@
+<view class="page-full detail-page">
+  <scroll-view class="detail-body" scroll-y>
+    <view class="company-card">
+      <view class="company-top">
+        <text class="company-title">{{detail.company}}</text>
+        <view class="comment-icon company-share-icon">
+          <t-icon class="bar-icon" name="building" size="18" />
+        </view>
+      </view>
+      <view class="company-meta">
+        <text wx:if="{{detail.location}}">{{detail.location}}</text>
+        <text wx:if="{{detail.location}}" class="meta-dot">•</text>
+      </view>
+      <view class="label-row label-row--company" wx:if="{{detail.labels && detail.labels.length}}">
+        <view
+          class="label label--{{item.type}}"
+          wx:for="{{detail.labels}}"
+          wx:key="id"
+        >
+          {{item.name}}
+        </view>
+      </view>
+      <view class="author-row">
+        <image
+          wx:if="{{detail.authorAvatar}}"
+          class="author-avatar"
+          src="{{detail.authorAvatar}}"
+          mode="aspectFill"
+        />
+        <view wx:else class="author-avatar author-avatar--placeholder">
+          <t-icon class="author-avatar-icon" name="user" size="18" />
+        </view>
+        <text class="author-name">{{detail.author}}</text>
+        <text class="author-time">{{detail.time}}</text>
+      </view>
+    </view>
+
+    <view class="content-card">
+      <text class="content-title">{{detail.title}}</text>
+      <text class="content-text">{{detail.content}}</text>
+      <view class="evidence-row" wx:if="{{detail.evidenceList && detail.evidenceList.length}}">
+        <view
+          class="evidence-item {{item.className}}"
+          wx:for="{{detail.evidenceList}}"
+          wx:key="index"
+          bindtap="handlePreviewEvidence"
+          data-index="{{index}}"
+        >
+          <image wx:if="{{item.url}}" class="evidence-img" src="{{item.url}}" mode="aspectFill" />
+        </view>
+      </view>
+    </view>
+
+    <view class="comment-section">
+      <view class="comment-header">
+        <text class="comment-title">全部评论 ({{commentCount}})</text>
+        <text class="comment-sort">热门</text>
+      </view>
+      <view class="comment-item" wx:for="{{comments}}" wx:key="id">
+        <image
+          wx:if="{{item.avatar}}"
+          class="comment-avatar"
+          src="{{item.avatar}}"
+          mode="aspectFill"
+        />
+        <view wx:else class="comment-avatar comment-avatar--placeholder">
+          <t-icon class="comment-avatar-icon" name="user" size="18" />
+        </view>
+        <view class="comment-body">
+          <view class="comment-head">
+            <text class="comment-name">{{item.name}}</text>
+            <text class="comment-time">{{item.time}}</text>
+          </view>
+          <text class="comment-text">{{item.content}}</text>
+          <view class="comment-actions">
+            <view class="action-wrap" bindtap="handleLikeComment" data-id="{{item.id}}">
+              <t-icon class="action-icon" name="heart" size="16" />
+              <text class="action-count">{{item.likes}}</text>
+            </view>
+            <text class="action-reply" bindtap="handleReply" data-id="{{item.id}}">回复</text>
+          </view>
+          <view class="comment-reply" wx:if="{{item.reply}}">
+            <text class="reply-tag">作者</text>
+            <text class="reply-text">{{item.reply}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="body-spacer"></view>
+  </scroll-view>
+
+  <view class="comment-bar" wx:if="{{!hideCommentBar}}">
+    <view class="comment-input">
+      <input class="comment-input-field" placeholder="发表评论..." placeholder-class="comment-placeholder" />
+    </view>
+    <view class="comment-icons">
+      <view class="comment-icon {{liked ? 'comment-icon--liked' : ''}}" bindtap="handleLikePost">
+        <t-icon class="bar-icon" name="{{liked ? 'heart-filled' : 'heart'}}" size="18" />
+      </view>
+      <view class="comment-icon comment-icon--share">
+        <t-icon class="bar-icon" name="share" size="18" />
+        <button class="comment-icon-btn" open-type="share"></button>
+      </view>
+    </view>
+  </view>
+</view>

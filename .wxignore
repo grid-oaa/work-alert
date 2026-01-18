@@ -1,0 +1,10 @@
+doc/
+node_modules/
+miniprogram_npm/
+components/td-icon/icon/fonts/t.svg
+components/td-icon/icon/fonts/t.eot
+assets/fonts/
+.git/
+.vscode/
+.env
+.env.*

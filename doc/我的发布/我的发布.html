@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+
+<html class="light" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1476ff",
+                        "danger": "#ff4d4f",
+                        "background-light": "#f9fafa",
+                        "background-dark": "#1a1d23",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Space Grotesk', 'Noto Sans SC', sans-serif;
+        }
+        .ios-blur {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-[#0c131d] dark:text-slate-100 min-h-screen font-display">
+<!-- Top Navigation Bar -->
+<nav class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 ios-blur border-b border-slate-200/50 dark:border-slate-800/50">
+<div class="flex items-center justify-between px-4 h-16">
+<button class="w-10 h-10 flex items-center justify-start text-[#0c131d] dark:text-white">
+<span class="material-symbols-outlined">arrow_back_ios</span>
+</button>
+<h1 class="text-lg font-bold tracking-tight">我的发布</h1>
+<div class="w-10"></div>
+</div>
+</nav>
+<main class="pb-24">
+<!-- Filter Tabs (Optional but adds to the polished feel) -->
+<div class="flex gap-2 px-4 py-4 overflow-x-auto no-scrollbar">
+<span class="bg-primary text-white px-4 py-1.5 rounded-full text-sm font-medium">全部 (3)</span>
+<span class="bg-white dark:bg-slate-800 text-slate-500 px-4 py-1.5 rounded-full text-sm font-medium border border-slate-100 dark:border-slate-700">审核中</span>
+<span class="bg-white dark:bg-slate-800 text-slate-500 px-4 py-1.5 rounded-full text-sm font-medium border border-slate-100 dark:border-slate-700">已退回</span>
+</div>
+<!-- Post Cards List -->
+<div class="flex flex-col gap-4 px-4">
+<!-- Card 1 -->
+<div class="bg-white dark:bg-slate-800 rounded-2xl p-4 shadow-sm border border-slate-100 dark:border-slate-700 flex flex-col gap-3">
+<div class="flex justify-between items-start">
+<span class="bg-primary/10 text-primary px-2.5 py-1 rounded text-xs font-bold uppercase tracking-wider">天津某某科技</span>
+<span class="text-slate-400 text-xs">2023.10.24</span>
+</div>
+<div>
+<h3 class="text-lg font-bold leading-tight mb-1">加班严重，试用期无社保</h3>
+<p class="text-slate-500 dark:text-slate-400 text-sm line-clamp-2 leading-relaxed">
+                        入职三个月发现公司文化极其压抑，面试时承诺的奖金实际上很难拿到。每天晚上10点以后才能下班，且没有加班费。
+                    </p>
+</div>
+<div class="flex items-center justify-between mt-2 pt-3 border-t border-slate-50 dark:border-slate-700/50">
+<div class="flex gap-4">
+<div class="flex items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined text-sm">visibility</span>
+<span class="text-xs">1.2k</span>
+</div>
+<div class="flex items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined text-sm">chat_bubble</span>
+<span class="text-xs">48</span>
+</div>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center gap-1 text-primary text-sm font-semibold">
+<span class="material-symbols-outlined text-base">edit</span>
+                            编辑
+                        </button>
+<button class="flex items-center gap-1 text-danger text-sm font-semibold">
+<span class="material-symbols-outlined text-base">delete</span>
+                            删除
+                        </button>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-white dark:bg-slate-800 rounded-2xl p-4 shadow-sm border border-slate-100 dark:border-slate-700 flex flex-col gap-3">
+<div class="flex justify-between items-start">
+<span class="bg-primary/10 text-primary px-2.5 py-1 rounded text-xs font-bold uppercase tracking-wider">某国际贸易有限公司</span>
+<span class="text-slate-400 text-xs">2023.09.15</span>
+</div>
+<div>
+<h3 class="text-lg font-bold leading-tight mb-1">避雷！这家公司离职不结算工资</h3>
+<p class="text-slate-500 dark:text-slate-400 text-sm line-clamp-2 leading-relaxed">
+                        在滨海新区那边的公司，离职手续办完了一个月还没发工资，一直拖着。打电话不接，发信息不回，大家小心。
+                    </p>
+</div>
+<div class="flex items-center justify-between mt-2 pt-3 border-t border-slate-50 dark:border-slate-700/50">
+<div class="flex gap-4">
+<div class="flex items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined text-sm">visibility</span>
+<span class="text-xs">856</span>
+</div>
+<div class="flex items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined text-sm">chat_bubble</span>
+<span class="text-xs">12</span>
+</div>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center gap-1 text-primary text-sm font-semibold">
+<span class="material-symbols-outlined text-base">edit</span>
+                            编辑
+                        </button>
+<button class="flex items-center gap-1 text-danger text-sm font-semibold">
+<span class="material-symbols-outlined text-base">delete</span>
+                            删除
+                        </button>
+</div>
+</div>
+</div>
+<!-- Card 3 (Image Example) -->
+<div class="bg-white dark:bg-slate-800 rounded-2xl p-4 shadow-sm border border-slate-100 dark:border-slate-700 flex flex-col gap-3">
+<div class="flex justify-between items-start">
+<span class="bg-primary/10 text-primary px-2.5 py-1 rounded text-xs font-bold uppercase tracking-wider">和平区某初创团队</span>
+<span class="text-slate-400 text-xs">2023.08.02</span>
+</div>
+<div class="flex gap-3">
+<div class="w-20 h-20 shrink-0 bg-slate-200 rounded-lg bg-cover bg-center" data-alt="Modern empty office interior background" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCwYnAoenQ6fI1kltes6tFwXgxDZgNEhaLiYsMlIrz-dBTMMKSxkibgf7JlLDMe8v3KCnwsBUdIl8E3qrw8qfm5xDZOSD0_1M_wND6JlASw4bkM8_AV1feJuyXhh4OZ7tFxIF1s5z14OYjFCN4t5_SC-A08H-04v58QUzgWqxNTakSYtSXY2eL1TfNhKj1mvdbFSJ7rnJjnB-XnymUAc72CyuHXuKM8KtKh7s0pAl6Ib5FZzKTlBzYMo6Vr-my0-uF5ixYsELONl1E')"></div>
+<div class="flex-1">
+<h3 class="text-base font-bold leading-tight mb-1">画大饼第一名，慎入</h3>
+<p class="text-slate-500 dark:text-slate-400 text-sm line-clamp-2 leading-relaxed">
+                            老板天天讲情怀，讲未来上市，现实是办公室连打印纸都要自己买...
+                        </p>
+</div>
+</div>
+<div class="flex items-center justify-between mt-2 pt-3 border-t border-slate-50 dark:border-slate-700/50">
+<div class="flex gap-4">
+<div class="flex items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined text-sm">visibility</span>
+<span class="text-xs">3.4k</span>
+</div>
+<div class="flex items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined text-sm">chat_bubble</span>
+<span class="text-xs">105</span>
+</div>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center gap-1 text-primary text-sm font-semibold">
+<span class="material-symbols-outlined text-base">edit</span>
+                            编辑
+                        </button>
+<button class="flex items-center gap-1 text-danger text-sm font-semibold">
+<span class="material-symbols-outlined text-base">delete</span>
+                            删除
+                        </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Empty State (Hidden by default, shown if list empty) -->
+<div class="hidden flex flex-col items-center justify-center py-20 px-10 text-center">
+<div class="w-48 h-48 mb-6 relative">
+<div class="absolute inset-0 bg-primary/5 rounded-full blur-3xl"></div>
+<span class="material-symbols-outlined text-8xl text-slate-300 relative z-10">post_add</span>
+</div>
+<h3 class="text-xl font-bold mb-2">你还没有发布过避雷帖</h3>
+<p class="text-slate-400 text-sm mb-8 leading-relaxed">分享你的经历，帮助更多天津职场人避开不靠谱的公司。</p>
+<button class="bg-primary text-white px-8 py-3 rounded-xl font-bold shadow-lg shadow-primary/25">立即发布</button>
+</div>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 right-0 bg-white/90 dark:bg-slate-900/90 ios-blur border-t border-slate-200 dark:border-slate-800 px-6 pb-8 pt-3">
+<div class="flex justify-between items-center max-w-md mx-auto">
+<a class="flex flex-col items-center gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="text-[10px] font-medium">首页</span>
+</a>
+<a class="flex flex-col items-center -mt-8" href="#">
+<div class="w-14 h-14 bg-primary rounded-full flex items-center justify-center shadow-lg shadow-primary/40 border-4 border-background-light dark:border-background-dark">
+<span class="material-symbols-outlined text-white text-3xl">add</span>
+</div>
+<span class="text-[10px] font-medium mt-1 text-primary">发布</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-primary" href="#">
+<span class="material-symbols-outlined font-variation-settings-'FILL'-1">person</span>
+<span class="text-[10px] font-medium">我的</span>
+</a>
+</div>
+</nav>
+</body></html>
